@@ -6,11 +6,12 @@ import { useCommand } from './commands/use.js';
 import { currentCommand } from './commands/current.js';
 import { installCommand } from './commands/install.js';
 import { initCommand } from './commands/init.js';
+import packageJson from '../package.json' with { type: 'json' };
 
 program
   .name('ccenv')
   .description('Claude Code environment variable switcher')
-  .version('1.1.0');
+  .version(packageJson.version);
 
 // Add support for lowercase -v as well
 program.addHelpText('after', '\nVersion can also be displayed with: ccenv -V or --version');

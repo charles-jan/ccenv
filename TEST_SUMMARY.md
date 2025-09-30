@@ -13,10 +13,10 @@ This document summarizes the comprehensive testing suite created to validate the
 
 ### Test Scripts
 ```bash
-npm test          # Run tests in watch mode
-npm run test:run  # Run tests once
-npm run test:ui   # Visual test interface
-npm run test:coverage  # Run with coverage report
+pnpm test          # Run tests in watch mode
+pnpm run test:run  # Run tests once
+pnpm run test:ui   # Visual test interface
+pnpm run test:coverage  # Run with coverage report
 ```
 
 ## Test Coverage Results

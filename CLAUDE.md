@@ -122,3 +122,23 @@ project-directory/
 - Chalk for colored terminal output, Inquirer for interactive prompts
 - Silent error handling in `init` command for robust shell integration
 - Commander.js options pattern: commands accept options object parameter
+- Use mise to manage package and task
+
+## Package Manager Policy
+
+**IMPORTANT: This project exclusively uses pnpm as the package manager for development.**
+
+### For Development (Contributors)
+- **Only use pnpm commands** - Never use `npm` or `yarn` commands when developing
+- **Lock file**: Only `pnpm-lock.yaml` should exist (no `package-lock.json` or `yarn.lock`)
+- **Installation**: Use `pnpm install` to install dependencies
+- **Local development**: Use `pnpm install -g .` for testing locally
+- **Scripts**: All package.json scripts should be run with `pnpm run <script>`
+- **Dependencies**: Add/remove dependencies using `pnpm add/remove`
+
+### For End Users (Installation)
+End users can install the published package using either:
+- `npm install -g ccenv` (most common)
+- `pnpm install -g ccenv` (if they prefer pnpm)
+
+This policy ensures development consistency while allowing users flexibility in their preferred package manager.
