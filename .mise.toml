@@ -1,0 +1,24 @@
+[tools]
+# Node.js version for TypeScript development
+node = "22.20.0"
+# pnpm package manager (specified in package.json)
+pnpm = "latest"
+
+[env]
+# Development environment variables
+NODE_ENV = "development"
+
+[tasks]
+# Project-specific tasks
+dev = "pnpm dev"
+build = "pnpm build"
+install = "pnpm install"
+
+# Testing tasks
+test = "pnpm test"
+"test:run" = "pnpm test:run"
+"test:coverage" = "pnpm test:coverage"
+"test:ui" = "pnpm test:ui"
+
+# Development workflow
+check = "pnpm build && pnpm test:run"

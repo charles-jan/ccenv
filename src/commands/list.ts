@@ -21,7 +21,12 @@ export async function listCommand(options: ListOptions = {}): Promise<void> {
       const choices = config.environments.map(env => {
         const isCurrent = env.name === config.currentEnvironment;
         const displayName = isCurrent ? `${env.name} (current)` : env.name;
-        const description = `${env.anthropicBaseUrl} | ${env.anthropicApiKey.substring(0, 7)}...`;
+        const authDisplay = env.anthropicApiKey
+          ? `API Key: ${env.anthropicApiKey.substring(0, 7)}...`
+          : env.anthropicAuthToken
+            ? `Auth Token: ${env.anthropicAuthToken.substring(0, 7)}...`
+            : 'No auth';
+        const description = `${env.anthropicBaseUrl} | ${authDisplay}`;
         
         return {
           name: `${displayName}\n  ${chalk.dim(description)}`,
@@ -91,7 +96,12 @@ function showEnvironmentsList(config: any): void {
     
     console.log(`${prefix} ${name}${suffix}`);
     console.log(`  ${chalk.dim('Base URL:')} ${env.anthropicBaseUrl}`);
-    console.log(`  ${chalk.dim('API Key:')} ${env.anthropicApiKey.substring(0, 7)}...`);
+    if (env.anthropicApiKey) {
+      console.log(`  ${chalk.dim('API Key:')} ${env.anthropicApiKey.substring(0, 7)}...`);
+    }
+    if (env.anthropicAuthToken) {
+      console.log(`  ${chalk.dim('Auth Token:')} ${env.anthropicAuthToken.substring(0, 7)}...`);
+    }
     console.log();
   });
 

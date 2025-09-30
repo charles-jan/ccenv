@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-ccenv is a CLI tool for managing Claude Code environment variables (`ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY`). It allows users to define multiple environment configurations and switch between them seamlessly, with optional shell integration for automatic environment variable application.
+ccenv is a CLI tool for managing Claude Code environment variables (`ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_AUTH_TOKEN`). It allows users to define multiple environment configurations and switch between them seamlessly, with optional shell integration for automatic environment variable application.
 
 ## Development Commands
 
@@ -18,6 +18,19 @@ pnpm dev <command> [args]
 
 # Build TypeScript to JavaScript
 pnpm build
+
+# Run tests
+pnpm test              # Run in watch mode
+pnpm test:run          # Run once
+pnpm test:coverage     # Run with coverage
+pnpm test:ui           # Visual test interface
+
+# Or use mise tasks
+mise run test          # Run in watch mode
+mise run test:run      # Run once
+mise run test:coverage # Run with coverage
+mise run test:ui       # Visual test interface
+mise run check         # Build + test (recommended for CI)
 
 # Test built CLI
 node dist/index.js --help
@@ -53,7 +66,7 @@ node dist/index.js <command>
 - Functions for CRUD operations on environments and persistence
 
 **Data Types** (`src/types.ts`)
-- `Environment` interface: name, anthropicBaseUrl, anthropicApiKey, isActive
+- `Environment` interface: name, anthropicBaseUrl, anthropicApiKey (optional), anthropicAuthToken (optional), isActive
 - `Config` interface: environments array, currentEnvironment string
 
 ### Shell Integration Design

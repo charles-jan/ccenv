@@ -33,16 +33,28 @@ export async function saveConfig(config: Config): Promise<void> {
   await fs.writeFile(CONFIG_FILE, JSON.stringify(config, null, 2));
 }
 
+export async function validateEnvironment(env: Environment): Promise<void> {
+  if (!env.anthropicApiKey && !env.anthropicAuthToken) {
+    throw new Error('Environment must have either ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN');
+  }
+
+  if (env.anthropicApiKey && env.anthropicAuthToken) {
+    throw new Error('Environment cannot have both ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN');
+  }
+}
+
 export async function addEnvironment(env: Environment): Promise<void> {
+  await validateEnvironment(env);
+
   const config = await loadConfig();
-  
+
   const existingIndex = config.environments.findIndex(e => e.name === env.name);
   if (existingIndex >= 0) {
     config.environments[existingIndex] = env;
   } else {
     config.environments.push(env);
   }
-  
+
   await saveConfig(config);
 }
 

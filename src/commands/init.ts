@@ -92,9 +92,13 @@ export async function initCommand(options: { shell?: boolean } = {}): Promise<vo
 
     // Output environment variables for shell to source
     console.log(`export ANTHROPIC_BASE_URL="${environment.anthropicBaseUrl}"`);
-    console.log(`export ANTHROPIC_API_KEY="${environment.anthropicApiKey}"`);
+    if (environment.anthropicApiKey) {
+      console.log(`export ANTHROPIC_API_KEY="${environment.anthropicApiKey}"`);
+      console.log(`unset ANTHROPIC_AUTH_TOKEN`);
+    }
     if (environment.anthropicAuthToken) {
       console.log(`export ANTHROPIC_AUTH_TOKEN="${environment.anthropicAuthToken}"`);
+      console.log(`unset ANTHROPIC_API_KEY`);
     }
     
   } catch (error) {

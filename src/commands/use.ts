@@ -16,7 +16,14 @@ export async function useCommand(name: string, options: { source?: boolean } = {
     // If --source flag is provided, output shell commands for sourcing
     if (options.source) {
       console.log(`export ANTHROPIC_BASE_URL="${environment.anthropicBaseUrl}"`);
-      console.log(`export ANTHROPIC_API_KEY="${environment.anthropicApiKey}"`);
+      if (environment.anthropicApiKey) {
+        console.log(`export ANTHROPIC_API_KEY="${environment.anthropicApiKey}"`);
+        console.log(`unset ANTHROPIC_AUTH_TOKEN`);
+      }
+      if (environment.anthropicAuthToken) {
+        console.log(`export ANTHROPIC_AUTH_TOKEN="${environment.anthropicAuthToken}"`);
+        console.log(`unset ANTHROPIC_API_KEY`);
+      }
       console.log(`echo "✓ Applied ccenv environment: ${name}"`);
       return;
     }

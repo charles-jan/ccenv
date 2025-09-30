@@ -30,7 +30,7 @@ pnpm install -g ccenv
 
 ```bash
 ccenv add work
-# Interactive prompts for ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY
+# Interactive prompts for ANTHROPIC_BASE_URL and authentication method (API Key or Auth Token)
 ```
 
 ### 3. Install Shell Integration (Recommended)
@@ -155,7 +155,8 @@ eval "$(ccenv use work --source)"
 ccenv manages these environment variables for Claude Code:
 
 - `ANTHROPIC_BASE_URL` - Anthropic API base URL
-- `ANTHROPIC_API_KEY` - Anthropic API key
+- `ANTHROPIC_API_KEY` - Anthropic API key (option 1)
+- `ANTHROPIC_AUTH_TOKEN` - Anthropic auth token (option 2, mutually exclusive with API key)
 
 ## Configuration Files
 
@@ -209,6 +210,63 @@ pnpm build
 
 # Test built CLI
 node dist/index.js --help
+```
+
+### Alternative Setup with Mise (Recommended)
+
+[Mise](https://mise.jdx.dev/) is a tool version manager that can automatically handle dependencies and provide convenient task runners.
+
+#### Install Mise
+
+```bash
+# macOS (Homebrew)
+brew install mise
+
+# Linux/macOS (curl)
+curl https://mise.run | sh
+
+# Windows (see mise.jdx.dev for instructions)
+```
+
+#### Use Mise for Development
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd ccenv
+
+# Mise will automatically install Node.js and pnpm based on .mise.toml
+mise install
+
+# Install dependencies
+mise run install
+
+# Development tasks
+mise run dev <command>     # Development mode
+mise run build            # Build TypeScript
+mise run test:run         # Run tests once
+mise run test:coverage    # Run tests with coverage
+mise run check            # Build + test (recommended before commits)
+
+# See all available tasks
+mise tasks
+```
+
+#### Why Use Mise?
+
+- **Automatic tool management**: Installs correct Node.js and pnpm versions
+- **Consistent environment**: Same versions across all developers
+- **Convenient tasks**: Pre-configured development workflows
+- **Project isolation**: No global tool conflicts
+
+#### Quick Reference
+
+```bash
+# Most common development commands with mise
+mise run check            # Build + test (run this before commits)
+mise run dev add test     # Test add command in development
+mise run test:coverage    # Check test coverage
+mise run build           # Build for production
 ```
 
 ### Project Structure
